@@ -1,0 +1,48 @@
+name: Daily Market Data Update
+
+on:
+  schedule:
+    # 美股收盘后更新 (UTC 21:30)
+    - cron: '30 21 * * 1-5'
+    # A股收盘后更新 (UTC 07:00)
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install yfinance pandas numpy
+          npm install
+      
+      - name: Fetch market data
+        run: python scripts/fetch_data.py
+      
+      - name: Build
+        run: npm run build
+      
+      - name: Copy data to dist
+        run: |
+          cp public/*.json dist/
+      
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist

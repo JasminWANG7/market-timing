@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0B0E17;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1A2236;
+    --bg-card: #141824;
+    --border-subtle: rgba(255,255,255,0.06);
+    --border-active: rgba(255,255,255,0.12);
+    --text-primary: #E8ECF4;
+    --text-secondary: #8B95A8;
+    --text-muted: #5C6580;
+    --accent: #3B82F6;
+    --accent-dim: rgba(59,130,246,0.15);
+    --positive: #22C55E;
+    --positive-dim: rgba(34,197,94,0.15);
+    --negative: #EF4444;
+    --negative-dim: rgba(239,68,68,0.15);
+    --neutral: #8B95A8;
+    --neutral-dim: rgba(139,149,168,0.15);
+    --warning: #EAB308;
+    --gauge-track: #1A2236;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-head: 'Inter', -apple-system, sans-serif;
+
+    --background: 222 47% 5%;
+    --foreground: 220 20% 93%;
+    --card: 222 30% 8%;
+    --card-foreground: 220 20% 93%;
+    --popover: 222 30% 8%;
+    --popover-foreground: 220 20% 93%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 30% 15%;
+    --secondary-foreground: 220 20% 93%;
+    --muted: 217 30% 15%;
+    --muted-foreground: 220 14% 55%;
+    --accent-color: 217 30% 15%;
+    --accent-foreground: 220 20% 93%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 55% / 0.12;
+    --input: 220 14% 55% / 0.12;
+    --ring: 217 91% 60%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: var(--font-head);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
