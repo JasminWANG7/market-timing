@@ -201,7 +201,8 @@ def fetch_us_market():
                  vix_s * 15 + spread_s * 15 + fed_s * 15) / 100
     
     sp500_hist_reset = sp500_hist.reset_index()
-    sp500_hist_reset.columns = ['Date', 'Open', 'High', 'Low', 'Close', 'Volume']
+    sp500_hist_reset = sp500_hist_reset[['Date', 'Close']].copy()
+    sp500_hist_reset.columns = ['Date', 'Close']
     history = calc_daily_history(sp500_hist_reset)
     
     result = {
@@ -308,7 +309,8 @@ def fetch_a_share():
                  erp_s * 15 + bond_s * 15 + mom_s * 15) / 100
     
     csi300_hist_reset = csi300_hist.reset_index()
-    csi300_hist_reset.columns = ['Date', 'Open', 'High', 'Low', 'Close', 'Volume']
+    csi300_hist_reset = csi300_hist_reset[['Date', 'Close']].copy()
+    csi300_hist_reset.columns = ['Date', 'Close']
     history = calc_daily_history(csi300_hist_reset)
     
     if history:
